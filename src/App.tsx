@@ -220,10 +220,10 @@ export default function RodocheStore() {
 
   const handleCheckout = () => {
     const orderDetails = cart.map(item => 
-      `${item.name}%0A- Color: ${item.selectedColor}%0A- Size: ${item.selectedSize}%0A- Qty: ${item.quantity}%0A- Price: $${(item.price * item.quantity).toFixed(2)}`
+      `${item.name}%0A- Color: ${item.selectedColor}%0A- Size: ${item.selectedSize}%0A- Qty: ${item.quantity}%0A- Price: KES ${(item.price * item.quantity).toFixed(2)}`
     ).join('%0A%0A');
     
-    const message = `Hi Rodoche! I'd like to order:%0A%0A${orderDetails}%0A%0A*Total: $${cartTotal.toFixed(2)}*`;
+    const message = `Hi Rodoche! I'd like to order:%0A%0A${orderDetails}%0A%0A*Total: KES ${cartTotal.toFixed(2)}*`;
     const whatsappUrl = `https://wa.me/254733929096?text=${message}`;
     
     window.open(whatsappUrl, '_blank');
@@ -279,7 +279,7 @@ export default function RodocheStore() {
       <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white py-16 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">Ready for the New Season? 🎒</h2>
-          <p className="text-xl mb-8">Get school essentials with FREE shipping on orders over $50!</p>
+          <p className="text-xl mb-8">Get school essentials with FREE shipping on orders over KES 5000!</p>
           <div className="flex flex-wrap justify-center gap-4">
             <div className="bg-white/20 backdrop-blur px-6 py-3 rounded-full">
               ✓ Pay on Delivery
@@ -289,6 +289,9 @@ export default function RodocheStore() {
             </div>
             <div className="bg-white/20 backdrop-blur px-6 py-3 rounded-full">
               ✓ Quality Guaranteed
+            </div>
+            <div className="bg-white/20 backdrop-blur px-6 py-3 rounded-full">
+              ✓ Call us on +254 733 929 096
             </div>
           </div>
         </div>
